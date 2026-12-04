@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+int main() {
+    float marks;
+    char grade;
+
+    printf("Enter student marks (0 - 100): ");
+    scanf("%f", &marks);
+
+    if (marks < 0 || marks > 100) {
+        printf("Invalid marks entered.\n");
+        return 1;
+    } else if (marks >= 90) {
+        grade = 'O';
+    } else if (marks >= 80) {
+        grade = 'A';
+    } else if (marks >= 70) {
+        grade = 'B';
+    } else if (marks >= 60) {
+        grade = 'C';
+    } else if (marks >= 50) {
+        grade = 'D';
+    } else {
+        grade = 'F';
+    }
+
+    printf("Assigned Grade: %c\n", grade);
+    printf("Remarks       : ");
+
+    switch (grade) {
+        case 'O': printf("Outstanding Performance!\n"); break;
+        case 'A': printf("Excellent Work!\n"); break;
+        case 'B': printf("Very Good, Keep Improving.\n"); break;
+        case 'C': printf("Good, Consistent Effort Needed.\n"); break;
+        case 'D': printf("Pass, Needs More Practice.\n"); break;
+        case 'F': printf("Fail, Reappear Required.\n"); break;
+        default : printf("Unknown Grade.\n");
+    }
+    return 0;
+}
