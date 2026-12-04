@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+// Global variable
+int globalCounter = 100;
+
+int main() {
+    // Constant declaration
+    const int MAX_LIMIT = 500;
+
+    // Local variables following camelCase naming convention
+    int studentCount = 45;
+    float passPercentage = 94.75f;
+    char sectionGrade = 'A';
+
+    printf("Global Variable (globalCounter): %d\n", globalCounter);
+    printf("Constant (MAX_LIMIT)           : %d\n", MAX_LIMIT);
+    printf("Local int (studentCount)       : %d\n", studentCount);
+    printf("Local float (passPercentage)   : %.2f\n", passPercentage);
+    printf("Local char (sectionGrade)      : %c\n", sectionGrade);
+
+    {
+        // Inner block scope shadowing globalCounter
+        int globalCounter = 25;
+        printf("Inner Block Local Variable     : %d\n", globalCounter);
+    }
+
+    printf("Outer Scope Global Variable    : %d\n", globalCounter);
+    return 0;
+}
