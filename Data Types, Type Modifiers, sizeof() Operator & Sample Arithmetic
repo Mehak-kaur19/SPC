@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+int main() {
+    short int sVal = 120;
+    int iVal = 45000;
+    long int lVal = 1250000L;
+    unsigned int uVal = 60000U;
+    float fVal = 12.5f;
+    double dVal = 123.456789;
+    char cVal = 'C';
+
+    printf("--- Memory Sizes using sizeof() ---\n");
+    printf("char          : %zu byte\n", sizeof(cVal));
+    printf("short int     : %zu bytes\n", sizeof(sVal));
+    printf("int           : %zu bytes\n", sizeof(iVal));
+    printf("long int      : %zu bytes\n", sizeof(lVal));
+    printf("unsigned int  : %zu bytes\n", sizeof(uVal));
+    printf("float         : %zu bytes\n", sizeof(fVal));
+    printf("double        : %zu bytes\n", sizeof(dVal));
+
+    printf("\n--- Sample Arithmetic Operations ---\n");
+    printf("iVal + sVal   = %d\n", iVal + sVal);
+    printf("lVal / 25     = %ld\n", lVal / 25);
+    printf("dVal * fVal   = %.4lf\n", dVal * fVal);
+    return 0;
+}
