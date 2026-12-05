@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <string.h>
+
+void reverseString(char str[]) {
+    int len = strlen(str);
+    for (int i = 0; i < len / 2; i++) {
+        char tmp = str[i];
+        str[i] = str[len - 1 - i];
+        str[len - 1 - i] = tmp;
+    }
+}
+
+int main() {
+    int choice;
+    char s1[100], s2[100], copyBuf[100];
+
+    do {
+        printf("\n--- STRING OPERATIONS MENU ---\n");
+        printf("1. String Length (strlen)\n");
+        printf("2. String Copy (strcpy)\n");
+        printf("3. String Concatenate (strcat)\n");
+        printf("4. String Compare (strcmp)\n");
+        printf("5. String Reverse\n");
+        printf("0. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter string: ");
+                scanf("%99s", s1);
+                printf("Length = %zu\n", strlen(s1));
+                break;
+            case 2:
+                printf("Enter source string: ");
+                scanf("%99s", s1);
+                strcpy(copyBuf, s1);
+                printf("Copied string = %s\n", copyBuf);
+                break;
+            case 3:
+                printf("Enter first and second strings: ");
+                scanf("%49s %49s", s1, s2);
+                strcat(s1, s2);
+                printf("Concatenated string = %s\n", s1);
+                break;
+            case 4:
+                printf("Enter two strings to compare: ");
+                scanf("%99s %99s", s1, s2);
+                int cmp = strcmp(s1, s2);
+                if (cmp == 0) printf("Strings are equal.\n");
+                else if (cmp < 0) printf("'%s' comes before '%s'.\n", s1, s2);
+                else printf("'%s' comes after '%s'.\n", s1, s2);
+                break;
+            case 5:
+                printf("Enter string to reverse: ");
+                scanf("%99s", s1);
+                reverseString(s1);
+                printf("Reversed string = %s\n", s1);
+                break;
+            case 0:
+                printf("Exiting menu.\n");
+                break;
+            default:
+                printf("Invalid option.\n");
+        }
+    } while (choice != 0);
+
+    return 0;
+}
